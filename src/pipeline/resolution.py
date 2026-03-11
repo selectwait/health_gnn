@@ -62,12 +62,14 @@ def resolve_entities(nodes: list[dict], threshold=0.92):
             
         comp_nodes = [n for n in nodes if n['id'] in comp]
         descriptions = [n.get('description', '') for n in comp_nodes if n.get('description')]
+        explanations = [n.get('explanation', '') for n in comp_nodes if n.get('explanation')]
         
         master_node = {
             "id": canonical_id,
             "label": comp_nodes[0].get('label', canonical_id),
             "category": comp_nodes[0].get('category', 'Unknown'),
-            "description": " | ".join(set(descriptions))
+            "description": " | ".join(set(descriptions)),
+            "explanation": " | ".join(set(explanations))
         }
         unified_nodes.append(master_node)
         
